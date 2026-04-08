@@ -2,6 +2,8 @@
 
 Web UI for remotely spinning up development containers with full claude access for any configured repo. Two-service architecture: Next.js frontend + FastAPI backend. Browser-based terminal access, VS Code (code-server) integration, and configurable session types.
 
+Obviously built with claude.
+
 ## Quick Start
 
 ```bash
