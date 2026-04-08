@@ -1,0 +1,6 @@
+frontend/node_modules/
+frontend/.next/
+.git/
+docs/
+*.md
+!README.md

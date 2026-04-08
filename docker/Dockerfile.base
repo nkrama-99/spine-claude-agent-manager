@@ -1,0 +1,54 @@
+# spine-web-base — Generic dev container for any repo.
+#
+# Contains Python 3.10, Node 22, git, build tools, and Claude Code.
+# No entrypoint — spine-web manages lifecycle via docker exec.
+
+FROM python:3.10-slim
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# System packages
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        bash \
+        curl \
+        wget \
+        jq \
+        git \
+        openssh-client \
+        gnupg \
+        ca-certificates \
+        build-essential \
+        procps \
+        less \
+        vim-tiny \
+    && rm -rf /var/lib/apt/lists/*
+
+# Node.js 22
+RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+    && apt-get install -y --no-install-recommends nodejs \
+    && rm -rf /var/lib/apt/lists/*
+
+# Python essentials
+RUN pip install --no-cache-dir pyyaml setuptools
+
+# Non-root user
+RUN useradd -m -s /bin/bash -u 1000 dev \
+    && mkdir -p /workspace /home/dev/.claude /home/dev/.local/bin \
+    && chown -R dev:dev /workspace /home/dev
+
+# Environment
+ENV DISABLE_AUTOUPDATER=1
+ENV PATH="/home/dev/.claude/local/bin:/home/dev/.local/bin:/usr/local/share/npm-global/bin:${PATH}"
+ENV NPM_CONFIG_PREFIX=/usr/local/share/npm-global
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+# code-server (VS Code in browser)
+RUN curl -fsSL https://code-server.dev/install.sh | sh
+
+# Claude Code CLI
+USER dev
+RUN curl -fsSL https://claude.ai/install.sh | bash
+
+WORKDIR /workspace

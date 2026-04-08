@@ -1,0 +1,28 @@
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.web
+    container_name: spine-web
+    ports:
+      - "9000:3000"
+    environment:
+      - API_URL=http://api:8000
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.api
+    container_name: spine-api
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ../config.yaml:/app/config.yaml:ro
+    environment:
+      - CONFIG_PATH=/app/config.yaml
+    env_file:
+      - path: ../.env
+        required: false
+    restart: unless-stopped

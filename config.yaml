@@ -1,0 +1,69 @@
+base_image: spine-web-base:latest
+
+repos:
+  my-workspace:
+    url: git@github.com:myorg/my-workspace.git
+    description: Multi-repo orchestration workspace
+    branch: main
+    workdir: /workspace/my-workspace
+    session_types:
+      claude:
+        command: ["claude", "--dangerously-skip-permissions"]
+        description: Claude Code session
+      bash:
+        command: ["bash"]
+        description: Shell session
+    setup_commands:
+      - "cd /workspace/my-workspace && python init.py"
+
+  shared-utils:
+    url: git@github.com:myorg/shared-utils.git
+    description: Shared Python utilities
+    branch: dev
+    session_types:
+      claude:
+        command: ["claude", "--dangerously-skip-permissions"]
+        description: Claude Code session
+      bash:
+        command: ["bash"]
+        description: Shell session
+    setup_commands: []
+
+  pipeline-runner:
+    url: git@github.com:myorg/pipeline-runner.git
+    description: ML/data pipeline run orchestration
+    branch: dev
+    session_types:
+      claude:
+        command: ["claude", "--dangerously-skip-permissions"]
+        description: Claude Code session
+      bash:
+        command: ["bash"]
+        description: Shell session
+    setup_commands: []
+
+  ml-models:
+    url: git@github.com:myorg/ml-models.git
+    description: PyTorch ML models
+    branch: dev
+    session_types:
+      claude:
+        command: ["claude", "--dangerously-skip-permissions"]
+        description: Claude Code session
+      bash:
+        command: ["bash"]
+        description: Shell session
+    setup_commands: []
+
+  dashboard-app:
+    url: git@github.com:myorg/dashboard-app.git
+    description: Next.js + FastAPI dashboard
+    branch: dev
+    session_types:
+      claude:
+        command: ["claude", "--dangerously-skip-permissions"]
+        description: Claude Code session
+      bash:
+        command: ["bash"]
+        description: Shell session
+    setup_commands: []
